@@ -1,0 +1,113 @@
+{
+  "id": "FolderPopupNativeTitleBar",
+  "name": "Folder Popup Native Title Bar",
+  "description": "Open folders in a popup with the native Windows title bar",
+  "version": "1.0.1",
+  "author": "Community fork",
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-11",
+      "changes": [ "Use the native Windows title bar on folder popup windows",
+        "Opens a folder as a popup from a group or the taskbar; subfolders open in a chain of popups on click, or on hover with Hover to open",
+        "Hover delay: 100 to 1500 ms in steps of 50 (default 400 ms); a blue Selection indicator marks the folder whose subpopup is open",
+        "Right-click menu: Open, Run as administrator, Open with, Open in File Explorer, Open in Terminal, Sort, Cut, Copy, Copy as path, Copy name, Delete and Properties",
+        "Ctrl+click on an item shows an options view: Open, Open file location and Copy path",
+        "Real file and folder icons, cached on disk so repeat opens are fast",
+        "New Folder tab in Customize with a live preview; each folder can use the main popup's settings or its own (columns, icon size, layout, sort order, header, labels), or one shared look for all folders",
+        "Sort order: Name (A-Z) (default), Name (Z-A), Folders first, Date modified",
+        "Open directly: a group with a single folder opens it as a folder popup when clicked on the taskbar; turn it off in the Folder tab"
+      ]
+    }
+  ],
+  "iconGlyph": "\ue9a4",
+  "contract": 1,
+  "handles": [
+    "folder"
+  ],
+  "tabs": [
+    {
+      "key": "folder",
+      "title": "Folder",
+      "showWhen": "hasFolders",
+      "order": 2
+    }
+  ],
+  "groupFields": [
+    {
+      "key": "openDirectly",
+      "type": "toggle",
+      "label": "Open directly",
+      "description": "A group with a single folder opens it as a folder popup",
+      "default": true,
+      "legacyKey": "openDirectly",
+      "render": false
+    },
+    {
+      "key": "folderLooks",
+      "type": "text",
+      "label": "Folder looks",
+      "description": "Per folder look, edited from the Folder tab",
+      "default": "{}",
+      "render": false
+    }
+  ],
+  "elements": [
+    {
+      "key": "openDirectlyBadge",
+      "xaml": "FolderPopup.Extension.OpenDirectlyBadge.xaml",
+      "requires": "group",
+      "placements": [
+        {
+          "slot": "editor.item",
+          "position": "end"
+        }
+      ]
+    },
+    {
+      "key": "folderTab",
+      "xaml": "FolderPopup.Extension.FolderTab.xaml",
+      "requires": "group",
+      "placements": [
+        {
+          "slot": "editor.tab.folder",
+          "position": "end",
+          "orientation": "vertical",
+          "align": "stretch"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "key": "enableFolderHoverOpen",
+      "type": "toggle",
+      "label": "Hover to open",
+      "description": "Open subfolders when hovering",
+      "default": true,
+      "category": "Behavior",
+      "row": "hover"
+    },
+    {
+      "key": "hoverDelay",
+      "type": "int",
+      "label": "Hover delay",
+      "description": "How long to hover a folder before its subpopup opens",
+      "default": 400,
+      "min": 100,
+      "max": 1500,
+      "step": 50,
+      "unit": "ms",
+      "category": "Behavior",
+      "row": "hover"
+    },
+    {
+      "key": "showIndicator",
+      "type": "toggle",
+      "label": "Selection indicator",
+      "description": "Show a blue bar on the left of the folder whose subpopup is open",
+      "default": true,
+      "category": "Behavior"
+    }
+  ]
+}
